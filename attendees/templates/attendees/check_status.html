@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Registration Status</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 560px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #063b73;
+            text-align: center;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cfd7e2;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            background: #063b73;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .paid {
+            color: #0a7a3d;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #b26b00;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #b42318;
+            font-weight: bold;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: #b42318;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #063b73;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="box">
+            <h1>Check Registration Status</h1>
+
+            <form method="post">
+                {% csrf_token %}
+                <label for="registration_number">Registration Number</label>
+                <input
+                    type="text"
+                    id="registration_number"
+                    name="registration_number"
+                    placeholder="Example: CCC-2026-0001"
+                    required
+                >
+                <button type="submit">Check Status</button>
+            </form>
+
+            {% if attendee %}
+                <div class="result">
+                    <p><strong>Name:</strong> {{ attendee.full_name }}</p>
+                    <p><strong>Registration Number:</strong> {{ attendee.registration_number }}</p>
+
+                    {% if attendee.payment_status == "Paid" %}
+                        <p><strong>Status:</strong> <span class="paid">Paid and Approved</span></p>
+                    {% elif attendee.payment_status == "Rejected" %}
+                        <p><strong>Status:</strong> <span class="rejected">Rejected</span></p>
+                    {% else %}
+                        <p><strong>Status:</strong> <span class="pending">Pending Approval</span></p>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <a href="/">Back to Registration</a>
+        </div>
+    </div>
+</body>
+</html>

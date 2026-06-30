@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Youth Convention Registration</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #063b73;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 16px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .payment-box {
+            background: #f0f6ff;
+            border-left: 5px solid #063b73;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .payment-box h2,
+        .form-box h2 {
+            margin-top: 0;
+            color: #063b73;
+        }
+
+        .amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0a7a3d;
+            margin: 10px 0 20px;
+        }
+
+        .detail {
+            margin-bottom: 12px;
+        }
+
+        .detail strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .detail span {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        form p {
+            margin-bottom: 15px;
+        }
+
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cfd7e2;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: #063b73;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #052f5c;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 750px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Youth Convention Registration</h1>
+                <p>Complete your payment, upload your receipt, and register for the convention.</p>
+            </div>
+
+            <div class="content">
+                <div class="payment-box">
+                    <h2>Payment Details</h2>
+                    <div class="amount">₦2,000</div>
+
+                    <div class="detail">
+                        <strong>Bank</strong>
+                        <span>FCMB</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Account Name</strong>
+                        <span>Oki Solomon O.</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Account Number</strong>
+                        <span>1007097694</span>
+                    </div>
+
+                    <p class="note">
+                        Please make payment first, then upload your receipt using the form.
+                    </p>
+                </div>
+
+                <div class="form-box">
+                    <h2>Register After Payment</h2>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit">Submit Registration</button>
+                    </form>
+
+                    <p class="note">
+                        Your registration will be reviewed after your payment receipt is confirmed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p style="text-align: center;">
+    Already registered?
+    <a href="/status/">Check your registration status</a>
+</p>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Submitted</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0a7a3d;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .content {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .number {
+            display: inline-block;
+            background: #f0f6ff;
+            border: 1px solid #cfd7e2;
+            color: #063b73;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0 20px;
+        }
+
+        .message {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .details {
+            margin-top: 25px;
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .details h2 {
+            margin-top: 0;
+            color: #063b73;
+            font-size: 20px;
+        }
+
+        .details p {
+            margin: 10px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #063b73;
+            color: white;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #052f5c;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="box">
+            <div class="header">
+                <h1>Registration Submitted</h1>
+            </div>
+
+            <div class="content">
+                <p class="message">
+                    Thank you. Your registration has been submitted and is waiting for approval.
+                </p>
+
+                <p>Your registration number is:</p>
+                <div class="number">{{ attendee.registration_number }}</div>
+
+                <p class="message">
+                    Your payment receipt has been uploaded successfully. The admin will confirm your payment and approve your registration.
+                </p>
+
+                <div class="details">
+                    <h2>Payment Details</h2>
+                    <p><strong>Registration Fee:</strong> ₦2,000</p>
+                    <p><strong>Bank:</strong> FCMB</p>
+                    <p><strong>Account Name:</strong> Oki Solomon O.</p>
+                    <p><strong>Account Number:</strong> 1007097694</p>
+                </div>
+
+                <a href="/">Register Another Person</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
